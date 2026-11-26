@@ -2,13 +2,13 @@
 
 開発の現在の状況、作業順、マイルストーン間の依存関係をこのページにまとめます。
 
-2026年11月26日更新。
+2026年11月27日更新。
 
 ## 現在の状況と次の作業
 
-**[#10](https://github.com/TappoyGK/tent/issues/10)（GitHub Actions CI）は [#12](https://github.com/TappoyGK/tent/pull/12) で `release/v0.1.22` へマージ済みです。**
+**[#9](https://github.com/TappoyGK/tent/issues/9)（macOS `.app` バンドル化とリリース配布）は [#13](https://github.com/TappoyGK/tent/pull/13) で `release/v0.1.22` へマージ済みです。`v0.1.22` の予定項目はすべて揃いました。**
 
-**次は [#9](https://github.com/TappoyGK/tent/issues/9)（macOS `.app` バンドル化とリリース配布）に着手し、完了後に `release/v0.1.22` → `main` へマージして `v0.1.22` をリリースするのが効率的です。**
+**次は `release/v0.1.22` → `main` のリリース PR を作成・マージして `v0.1.22` タグを打ち、続けて `v0.2.0` の先頭である [#6](https://github.com/TappoyGK/tent/issues/6)（クリップボード画像の `Cmd+V` パス貼り付け）へ進むのが効率的です。**
 
 設計と後続の作業は [マイルストーン別の実装順](#マイルストーン別の実装順) にまとめています。
 
@@ -52,13 +52,9 @@ flowchart TD
 
 ## マイルストーン別の実装順
 
-### `v0.1.22` — 土台・配布準備
+### `v0.1.22` — 土台・配布準備（リリース待ち）
 
-現在のリリースブランチ: `release/v0.1.22`（カスタムアイコン・`CHANGELOG.md`・[#10](https://github.com/TappoyGK/tent/issues/10) CI 完了済み）
-
-| 順 | イシュー | 内容 | 主な対象領域 |
-| --- | --- | --- | --- |
-| 1 | [#9](https://github.com/TappoyGK/tent/issues/9) | macOS `.app` バンドル化（`TenT.app`）とリリース配布の整備 | `assets/`, ビルドスクリプト |
+現在のリリースブランチ: `release/v0.1.22`（カスタムアイコン・`CHANGELOG.md`・[#10](https://github.com/TappoyGK/tent/issues/10) CI・[#9](https://github.com/TappoyGK/tent/issues/9) `.app` バンドル化 すべて完了済み）
 
 ### `v0.2.0` — ターミナル日常操作の完成
 
