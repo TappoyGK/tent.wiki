@@ -6,9 +6,9 @@
 
 ## 現在の状況と次の作業
 
-**`v0.1.22`（カスタムアイコン・`CHANGELOG.md`・[#10](https://github.com/TappoyGK/tent/issues/10) CI・[#9](https://github.com/TappoyGK/tent/issues/9) macOS `.app` バンドル化とリリース配布）を [#15](https://github.com/TappoyGK/tent/pull/15) で `main` へマージし、`v0.1.22` タグをリリース済みです。**
+**[#6](https://github.com/TappoyGK/tent/issues/6)（クリップボード画像の `Cmd+V` パス貼り付け）は [#17](https://github.com/TappoyGK/tent/pull/17) で `release/v0.2.0` へマージ済みです。**
 
-**次は `v0.2.0`（ターミナル日常操作の完成）のマイルストーンに入り、先頭の [#6](https://github.com/TappoyGK/tent/issues/6)（クリップボード画像の `Cmd+V` パス貼り付け）から着手するのが効率的です。**
+**次は [#5](https://github.com/TappoyGK/tent/issues/5)（画面クリア `Cmd+K` とバックグラウンドスロットの完了・入力待ち通知）に着手するのが効率的です。**
 
 設計と後続の作業は [マイルストーン別の実装順](#マイルストーン別の実装順) にまとめています。
 
@@ -54,17 +54,16 @@ flowchart TD
 
 ### `v0.2.0` — ターミナル日常操作の完成
 
-現在のリリースブランチ: `release/v0.2.0`  
+現在のリリースブランチ: `release/v0.2.0`（[#6](https://github.com/TappoyGK/tent/issues/6) 完了済み）  
 毎日使うターミナル操作と AI CLI 連携の使い勝手を一気に引き上げます。
 
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
-| 1 | [#6](https://github.com/TappoyGK/tent/issues/6) | クリップボード画像の `Cmd+V` パス貼り付け対応 | `src/macos.rs`, `src/app_shortcuts.rs` |
-| 2 | [#5](https://github.com/TappoyGK/tent/issues/5) | 画面クリア（`Cmd+K`）とバックグラウンドスロットの完了・入力待ち通知 | `src/app_shortcuts.rs`, `src/slot/`, `src/macos.rs` |
-| 3 | [#4](https://github.com/TappoyGK/tent/issues/4) | テキスト選択の強化（単語・行選択と端オートスクロール） | `src/app_events.rs`, `src/terminal_pane/selection.rs` |
-| 4 | [#2](https://github.com/TappoyGK/tent/issues/2) | 分割ペイン境界のリサイズ対応 | `src/slot/pane_tree.rs`, `src/layout.rs`, `src/state.rs` |
-| 5 | [#1](https://github.com/TappoyGK/tent/issues/1) | ペイン内検索（`Cmd+F`）の実装 | `src/terminal_pane/`, `src/renderer/`, `src/browser.rs` |
-| 6 | [#3](https://github.com/TappoyGK/tent/issues/3) | フォントサイズ変更（`Cmd++` / `Cmd+-` / `Cmd+0`）と設定ファイル対応 | `src/renderer/`, `src/state.rs`, `src/app_shortcuts.rs` |
+| 1 | [#5](https://github.com/TappoyGK/tent/issues/5) | 画面クリア（`Cmd+K`）とバックグラウンドスロットの完了・入力待ち通知 | `src/app_shortcuts.rs`, `src/slot/`, `src/macos.rs` |
+| 2 | [#4](https://github.com/TappoyGK/tent/issues/4) | テキスト選択の強化（単語・行選択と端オートスクロール） | `src/app_events.rs`, `src/terminal_pane/selection.rs` |
+| 3 | [#2](https://github.com/TappoyGK/tent/issues/2) | 分割ペイン境界のリサイズ対応 | `src/slot/pane_tree.rs`, `src/layout.rs`, `src/state.rs` |
+| 4 | [#1](https://github.com/TappoyGK/tent/issues/1) | ペイン内検索（`Cmd+F`）の実装 | `src/terminal_pane/`, `src/renderer/`, `src/browser.rs` |
+| 5 | [#3](https://github.com/TappoyGK/tent/issues/3) | フォントサイズ変更（`Cmd++` / `Cmd+-` / `Cmd+0`）と設定ファイル対応 | `src/renderer/`, `src/state.rs`, `src/app_shortcuts.rs` |
 
 ### `v0.3.0` — 内蔵ブラウザ強化
 
