@@ -6,7 +6,7 @@
 
 ## 現在の状況と次の作業
 
-**[#6](https://github.com/TappoyGK/tent/issues/6)（`Cmd+V` 画像パス貼り付け）を [#17](https://github.com/TappoyGK/tent/pull/17) で、ターミナル状態（黄色・オレンジ）の偽陽性修正＋開発版バージョン表示（クリックコピー対応）・リリース手順書（`docs/release.md`）を [#18](https://github.com/TappoyGK/tent/pull/18) で `release/v0.2.0` へマージ済みです。**
+**[#6](https://github.com/TappoyGK/tent/issues/6)（`Cmd+V` 画像パス貼り付け）を [#17](https://github.com/TappoyGK/tent/pull/17) で、ターミナル状態の偽陽性修正＋開発版バージョン表示・リリース手順書を [#18](https://github.com/TappoyGK/tent/pull/18) で、内蔵ブラウザの基本編集ショートカット（`Cmd+C/V/X/A/Z`）を [#19](https://github.com/TappoyGK/tent/pull/19) で `release/v0.2.0` へマージ済みです。**
 
 **次は [#5](https://github.com/TappoyGK/tent/issues/5)（画面クリア `Cmd+K` とバックグラウンドスロットの完了・入力待ち通知）に着手するのが効率的です。**
 
