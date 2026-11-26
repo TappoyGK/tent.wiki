@@ -6,9 +6,9 @@
 
 ## 現在の状況と次の作業
 
-**`v0.1.21`（初回公開リリース）を `main` へ公開し、リリースブランチ `release/v0.1.22` にカスタムアプリアイコンと `CHANGELOG.md` を追加済みです。**
+**[#10](https://github.com/TappoyGK/tent/issues/10)（GitHub Actions CI）は [#12](https://github.com/TappoyGK/tent/pull/12) で `release/v0.1.22` へマージ済みです。**
 
-**次は [#10](https://github.com/TappoyGK/tent/issues/10)（GitHub Actions CI）に着手し、続けて [#9](https://github.com/TappoyGK/tent/issues/9)（macOS `.app` バンドル化とリリース配布）を完了させて `v0.1.22` をリリースするのが効率的です。**
+**次は [#9](https://github.com/TappoyGK/tent/issues/9)（macOS `.app` バンドル化とリリース配布）に着手し、完了後に `release/v0.1.22` → `main` へマージして `v0.1.22` をリリースするのが効率的です。**
 
 設計と後続の作業は [マイルストーン別の実装順](#マイルストーン別の実装順) にまとめています。
 
@@ -54,12 +54,11 @@ flowchart TD
 
 ### `v0.1.22` — 土台・配布準備
 
-現在のリリースブランチ: `release/v0.1.22`（カスタムアイコン・`CHANGELOG.md` 追加済み）
+現在のリリースブランチ: `release/v0.1.22`（カスタムアイコン・`CHANGELOG.md`・[#10](https://github.com/TappoyGK/tent/issues/10) CI 完了済み）
 
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
-| 1 | [#10](https://github.com/TappoyGK/tent/issues/10) | GitHub Actions CI（`fmt` / `clippy` / `test`）の追加 | `.github/workflows/` |
-| 2 | [#9](https://github.com/TappoyGK/tent/issues/9) | macOS `.app` バンドル化（`TenT.app`）とリリース配布の整備 | `assets/`, ビルドスクリプト |
+| 1 | [#9](https://github.com/TappoyGK/tent/issues/9) | macOS `.app` バンドル化（`TenT.app`）とリリース配布の整備 | `assets/`, ビルドスクリプト |
 
 ### `v0.2.0` — ターミナル日常操作の完成
 
