@@ -6,7 +6,7 @@
 
 ## 現在の状況と次の作業
 
-現在のリリースブランチは `release/v0.2.0` です。
+現在のリリースブランチは `release/v0.2.0`、リリース PR は [#25](https://github.com/TappoyGK/tent/pull/25)（Draft）です。
 
 **次は [#23](https://github.com/TappoyGK/tent/issues/23)（メイン領域下端のペイン別最終更新時刻フッター）または [#4](https://github.com/TappoyGK/tent/issues/4)（テキスト選択強化）に着手します。**
 
