@@ -8,7 +8,7 @@
 
 現在のリリースブランチは `release/v0.2.0` です。
 
-**[#21](https://github.com/TappoyGK/tent/issues/21)（内蔵ブラウザのホバーカーソル修正）は [#22](https://github.com/TappoyGK/tent/pull/22) で PR 作成済みです。次は [#23](https://github.com/TappoyGK/tent/issues/23)（メイン領域下端のペイン別最終更新時刻フッター）または [#4](https://github.com/TappoyGK/tent/issues/4)（テキスト選択強化）に着手します。**
+**次は [#23](https://github.com/TappoyGK/tent/issues/23)（メイン領域下端のペイン別最終更新時刻フッター）または [#4](https://github.com/TappoyGK/tent/issues/4)（テキスト選択強化）に着手します。**
 
 設計と後続の作業は [マイルストーン別の実装順](#マイルストーン別の実装順) にまとめています。
 
@@ -52,12 +52,11 @@ flowchart TD
 
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
-| 1 | [#21](https://github.com/TappoyGK/tent/issues/21) | 内蔵ブラウザでクリック可能な要素にホバーしてもマウスカーソルが変わらない（[#22](https://github.com/TappoyGK/tent/pull/22) レビュー待ち） | `src/macos.rs` |
-| 2 | [#23](https://github.com/TappoyGK/tent/issues/23) | メイン領域下端にペイン別最終更新時刻を表示するフッターを追加 | `src/layout.rs`, `src/renderer/`, `src/main.rs` |
-| 3 | [#4](https://github.com/TappoyGK/tent/issues/4) | テキスト選択の強化（単語・行選択と端オートスクロール） | `src/app_events.rs`, `src/terminal_pane/selection.rs` |
-| 4 | [#2](https://github.com/TappoyGK/tent/issues/2) | 分割ペイン境界のリサイズ対応 | `src/slot/pane_tree.rs`, `src/layout.rs`, `src/state.rs` |
-| 5 | [#1](https://github.com/TappoyGK/tent/issues/1) | ペイン内検索（`Cmd+F`）の実装 | `src/terminal_pane/`, `src/renderer/`, `src/browser.rs` |
-| 6 | [#3](https://github.com/TappoyGK/tent/issues/3) | フォントサイズ変更（`Cmd++` / `Cmd+-` / `Cmd+0`）と設定ファイル対応 | `src/renderer/`, `src/state.rs`, `src/app_shortcuts.rs` |
+| 1 | [#23](https://github.com/TappoyGK/tent/issues/23) | メイン領域下端にペイン別最終更新時刻を表示するフッターを追加 | `src/layout.rs`, `src/renderer/`, `src/main.rs` |
+| 2 | [#4](https://github.com/TappoyGK/tent/issues/4) | テキスト選択の強化（単語・行選択と端オートスクロール） | `src/app_events.rs`, `src/terminal_pane/selection.rs` |
+| 3 | [#2](https://github.com/TappoyGK/tent/issues/2) | 分割ペイン境界のリサイズ対応 | `src/slot/pane_tree.rs`, `src/layout.rs`, `src/state.rs` |
+| 4 | [#1](https://github.com/TappoyGK/tent/issues/1) | ペイン内検索（`Cmd+F`）の実装 | `src/terminal_pane/`, `src/renderer/`, `src/browser.rs` |
+| 5 | [#3](https://github.com/TappoyGK/tent/issues/3) | フォントサイズ変更（`Cmd++` / `Cmd+-` / `Cmd+0`）と設定ファイル対応 | `src/renderer/`, `src/state.rs`, `src/app_shortcuts.rs` |
 
 ### `v0.3.0` — 内蔵ブラウザ強化
 
