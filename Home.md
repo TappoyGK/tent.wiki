@@ -6,13 +6,11 @@
 
 ## 現在の状況と次の作業
 
-**[#6](https://github.com/TappoyGK/tent/issues/6)（`Cmd+V` 画像パス貼り付け）を [#17](https://github.com/TappoyGK/tent/pull/17) で、ターミナル状態の偽陽性修正＋開発版バージョン表示・リリース手順書を [#18](https://github.com/TappoyGK/tent/pull/18) で、内蔵ブラウザの基本編集ショートカット（`Cmd+C/V/X/A/Z`）を [#19](https://github.com/TappoyGK/tent/pull/19) で `release/v0.2.0` へマージ済みです。**
+現在のリリースブランチは `release/v0.2.0` です。
 
-**次は [#5](https://github.com/TappoyGK/tent/issues/5)（画面クリア `Cmd+K` とバックグラウンドスロットの完了・入力待ち通知）に着手するのが効率的です。**
+**[#21](https://github.com/TappoyGK/tent/issues/21)（内蔵ブラウザのホバーカーソル修正）は [#22](https://github.com/TappoyGK/tent/pull/22) で PR 作成済みです。次は [#23](https://github.com/TappoyGK/tent/issues/23)（メイン領域下端のペイン別最終更新時刻フッター）または [#4](https://github.com/TappoyGK/tent/issues/4)（テキスト選択強化）に着手します。**
 
 設計と後続の作業は [マイルストーン別の実装順](#マイルストーン別の実装順) にまとめています。
-
-現在のリリースブランチは `release/v0.2.0` です。
 
 ## 目次
 
@@ -23,9 +21,8 @@
 
 ## 判断基準
 
-1. **「土台・配布準備」→「ターミナル日常操作」→「内蔵ブラウザ強化」→「アーキテクチャ拡張」の順に積む**
-   - 最初に CI（[#10](https://github.com/TappoyGK/tent/issues/10)）と `.app` バンドル化（[#9](https://github.com/TappoyGK/tent/issues/9)）を固めることで、以後の PR 検証・macOS 通知権限（TCC）・配布が安定する。
-   - 次に毎日触るターミナル体験（[#6](https://github.com/TappoyGK/tent/issues/6)〜[#3](https://github.com/TappoyGK/tent/issues/3)）を仕上げ、続いて `WKWebView` 固有のブラウザ機能（[#7](https://github.com/TappoyGK/tent/issues/7), [#8](https://github.com/TappoyGK/tent/issues/8)）をまとめて実装する。
+1. **「ターミナル日常操作」→「内蔵ブラウザ強化」→「アーキテクチャ拡張」の順に積む**
+   - 毎日触るターミナル体験（`v0.2.0`）を仕上げ、続いて `WKWebView` 固有のブラウザ機能（[#7](https://github.com/TappoyGK/tent/issues/7), [#8](https://github.com/TappoyGK/tent/issues/8)）をまとめて実装する。
    - 状態構造を大きく変えるマルチウィンドウ（[#11](https://github.com/TappoyGK/tent/issues/11)）は単一ウィンドウ機能が揃った後に着手し、手戻りを防ぐ。
 
 ---
@@ -36,15 +33,11 @@
 
 ```mermaid
 flowchart TD
-    I10["#10 GitHub Actions CI"] --> I9["#9 macOS .app バンドル化"]
-    I9 --> I5["#5 Cmd+K・完了通知"]
-    I6["#6 Cmd+V 画像貼り付け"] --> I11["#11 マルチウィンドウ"]
-    I5 --> I11
     I4["#4 テキスト選択強化"] --> I1["#1 ペイン内検索 (Cmd+F)"]
     I2["#2 分割ペイン境界リサイズ"] --> I3["#3 フォント変更・設定ファイル"]
     I1 --> I8["#8 ブラウザズーム・URL履歴補完"]
     I3 --> I8
-    I7["#7 ブラウザダウンロード対応"] --> I11
+    I7["#7 ブラウザダウンロード対応"] --> I11["#11 マルチウィンドウ"]
     I8 --> I11
 ```
 
@@ -54,16 +47,17 @@ flowchart TD
 
 ### `v0.2.0` — ターミナル日常操作の完成
 
-現在のリリースブランチ: `release/v0.2.0`（[#6](https://github.com/TappoyGK/tent/issues/6) 完了済み）  
+現在のリリースブランチ: `release/v0.2.0`  
 毎日使うターミナル操作と AI CLI 連携の使い勝手を一気に引き上げます。
 
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
-| 1 | [#5](https://github.com/TappoyGK/tent/issues/5) | 画面クリア（`Cmd+K`）とバックグラウンドスロットの完了・入力待ち通知 | `src/app_shortcuts.rs`, `src/slot/`, `src/macos.rs` |
-| 2 | [#4](https://github.com/TappoyGK/tent/issues/4) | テキスト選択の強化（単語・行選択と端オートスクロール） | `src/app_events.rs`, `src/terminal_pane/selection.rs` |
-| 3 | [#2](https://github.com/TappoyGK/tent/issues/2) | 分割ペイン境界のリサイズ対応 | `src/slot/pane_tree.rs`, `src/layout.rs`, `src/state.rs` |
-| 4 | [#1](https://github.com/TappoyGK/tent/issues/1) | ペイン内検索（`Cmd+F`）の実装 | `src/terminal_pane/`, `src/renderer/`, `src/browser.rs` |
-| 5 | [#3](https://github.com/TappoyGK/tent/issues/3) | フォントサイズ変更（`Cmd++` / `Cmd+-` / `Cmd+0`）と設定ファイル対応 | `src/renderer/`, `src/state.rs`, `src/app_shortcuts.rs` |
+| 1 | [#21](https://github.com/TappoyGK/tent/issues/21) | 内蔵ブラウザでクリック可能な要素にホバーしてもマウスカーソルが変わらない（[#22](https://github.com/TappoyGK/tent/pull/22) レビュー待ち） | `src/macos.rs` |
+| 2 | [#23](https://github.com/TappoyGK/tent/issues/23) | メイン領域下端にペイン別最終更新時刻を表示するフッターを追加 | `src/layout.rs`, `src/renderer/`, `src/main.rs` |
+| 3 | [#4](https://github.com/TappoyGK/tent/issues/4) | テキスト選択の強化（単語・行選択と端オートスクロール） | `src/app_events.rs`, `src/terminal_pane/selection.rs` |
+| 4 | [#2](https://github.com/TappoyGK/tent/issues/2) | 分割ペイン境界のリサイズ対応 | `src/slot/pane_tree.rs`, `src/layout.rs`, `src/state.rs` |
+| 5 | [#1](https://github.com/TappoyGK/tent/issues/1) | ペイン内検索（`Cmd+F`）の実装 | `src/terminal_pane/`, `src/renderer/`, `src/browser.rs` |
+| 6 | [#3](https://github.com/TappoyGK/tent/issues/3) | フォントサイズ変更（`Cmd++` / `Cmd+-` / `Cmd+0`）と設定ファイル対応 | `src/renderer/`, `src/state.rs`, `src/app_shortcuts.rs` |
 
 ### `v0.3.0` — 内蔵ブラウザ強化
 
