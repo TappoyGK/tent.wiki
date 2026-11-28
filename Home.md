@@ -58,7 +58,7 @@ flowchart TD
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
 | 1 | [#7](https://github.com/TappoyGK/tent/issues/7) | 内蔵ブラウザ（`WKWebView`）のファイルダウンロード対応 | `src/browser/` |
-| 2 | [#8](https://github.com/TappoyGK/tent/issues/8) | 内蔵ブラウザのページズームと URL 履歴補完 | `src/browser/`, `src/state.rs`, `src/renderer/` |
+| 2 | [#8](https://github.com/TappoyGK/tent/issues/8) | 内蔵ブラウザのページズームと URL 履歴補完 | `src/browser/`, `src/platform/`, `src/state.rs` |
 
 ### `v0.4.0` — アーキテクチャ拡張
 
@@ -66,7 +66,7 @@ flowchart TD
 
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
-| 1 | [#11](https://github.com/TappoyGK/tent/issues/11) | マルチウィンドウ対応 | `src/main.rs`, `src/browser/`, `src/daemon/`, `src/state.rs` |
+| 1 | [#11](https://github.com/TappoyGK/tent/issues/11) | マルチウィンドウ対応 | `src/platform/`, `src/main.rs`, `src/browser/`, `src/daemon/`, `src/state.rs` |
 
 ---
 
