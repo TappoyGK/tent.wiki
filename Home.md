@@ -2,13 +2,13 @@
 
 開発の現在の状況、作業順、マイルストーン間の依存関係をこのページにまとめます。
 
-2026年11月27日更新。
+2026年11月28日更新。
 
 ## 現在の状況と次の作業
 
 現在のリリースブランチは `release/v0.2.0`、リリース PR は [#25](https://github.com/TappoyGK/tent/pull/25)（Draft）です。
 
-**次は [#1](https://github.com/TappoyGK/tent/issues/1)（ペイン内検索 `Cmd+F` の実装）に着手します。**
+**次は [#3](https://github.com/TappoyGK/tent/issues/3)（フォントサイズ変更 `Cmd++` / `Cmd+-` / `Cmd+0` と設定ファイル対応）に着手します。**
 
 設計と後続の作業は [マイルストーン別の実装順](#マイルストーン別の実装順) にまとめています。
 
@@ -33,9 +33,10 @@
 
 ```mermaid
 flowchart TD
-    I1["#1 ペイン内検索 (Cmd+F)"] --> I8["#8 ブラウザズーム・URL履歴補完"]
-    I3["#3 フォント変更・設定ファイル"] --> I8
-    I7["#7 ブラウザダウンロード対応"] --> I11["#11 マルチウィンドウ"]
+    I3["#3 フォント変更・設定ファイル"] --> I8["#8 ブラウザズーム・URL履歴補完"]
+    I32["#32 肥大化ファイルのモジュール分割"] --> I7["#7 ブラウザダウンロード対応"]
+    I32 --> I8
+    I7 --> I11["#11 マルチウィンドウ"]
     I8 --> I11
 ```
 
@@ -50,8 +51,8 @@ flowchart TD
 
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
-| 1 | [#1](https://github.com/TappoyGK/tent/issues/1) | ペイン内検索（`Cmd+F`）の実装 | `src/terminal_pane/`, `src/renderer/`, `src/browser.rs` |
-| 2 | [#3](https://github.com/TappoyGK/tent/issues/3) | フォントサイズ変更（`Cmd++` / `Cmd+-` / `Cmd+0`）と設定ファイル対応 | `src/renderer/`, `src/state.rs`, `src/app_shortcuts.rs` |
+| 1 | [#3](https://github.com/TappoyGK/tent/issues/3) | フォントサイズ変更（`Cmd++` / `Cmd+-` / `Cmd+0`）と設定ファイル対応 | `src/renderer/`, `src/state.rs`, `src/app_shortcuts.rs` |
+| 2 | [#32](https://github.com/TappoyGK/tent/issues/32) | 1,000 行超えの肥大化ソースファイルを責務単位のモジュールへ分割 | `src/main.rs`, `src/browser.rs`, `src/macos.rs`, `src/terminal_pane/`, `src/renderer/` |
 
 ### `v0.3.0` — 内蔵ブラウザ強化
 
