@@ -2,7 +2,7 @@
 
 開発の現在の状況、作業順、マイルストーン間の依存関係をこのページにまとめます。
 
-2026年11月28日更新。
+2026年11月29日更新。
 
 ## 現在の状況と次の作業
 
@@ -34,9 +34,7 @@
 ```mermaid
 flowchart TD
     I3["#3 フォント変更・設定ファイル"] --> I8["#8 ブラウザズーム・URL履歴補完"]
-    I32["#32 肥大化ファイルのモジュール分割"] --> I7["#7 ブラウザダウンロード対応"]
-    I32 --> I8
-    I7 --> I11["#11 マルチウィンドウ"]
+    I7["#7 ブラウザダウンロード対応"] --> I11["#11 マルチウィンドウ"]
     I8 --> I11
 ```
 
@@ -52,7 +50,6 @@ flowchart TD
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
 | 1 | [#3](https://github.com/TappoyGK/tent/issues/3) | フォントサイズ変更（`Cmd++` / `Cmd+-` / `Cmd+0`）と設定ファイル対応 | `src/renderer/`, `src/state.rs`, `src/app_shortcuts.rs` |
-| 2 | [#32](https://github.com/TappoyGK/tent/issues/32) | 1,000 行超えの肥大化ソースファイルを責務単位のモジュールへ分割 | `src/main.rs`, `src/browser.rs`, `src/macos.rs`, `src/terminal_pane/`, `src/renderer/` |
 
 ### `v0.3.0` — 内蔵ブラウザ強化
 
@@ -60,8 +57,8 @@ flowchart TD
 
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
-| 1 | [#7](https://github.com/TappoyGK/tent/issues/7) | 内蔵ブラウザ（`WKWebView`）のファイルダウンロード対応 | `src/browser.rs` |
-| 2 | [#8](https://github.com/TappoyGK/tent/issues/8) | 内蔵ブラウザのページズームと URL 履歴補完 | `src/browser.rs`, `src/state.rs`, `src/renderer/` |
+| 1 | [#7](https://github.com/TappoyGK/tent/issues/7) | 内蔵ブラウザ（`WKWebView`）のファイルダウンロード対応 | `src/browser/` |
+| 2 | [#8](https://github.com/TappoyGK/tent/issues/8) | 内蔵ブラウザのページズームと URL 履歴補完 | `src/browser/`, `src/state.rs`, `src/renderer/` |
 
 ### `v0.4.0` — アーキテクチャ拡張
 
@@ -69,7 +66,7 @@ flowchart TD
 
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
-| 1 | [#11](https://github.com/TappoyGK/tent/issues/11) | マルチウィンドウ対応 | `src/main.rs`, `src/browser.rs`, `src/daemon/`, `src/state.rs` |
+| 1 | [#11](https://github.com/TappoyGK/tent/issues/11) | マルチウィンドウ対応 | `src/main.rs`, `src/browser/`, `src/daemon/`, `src/state.rs` |
 
 ---
 
