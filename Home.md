@@ -8,7 +8,7 @@
 
 現在のリリースブランチは `release/v0.2.0`、リリース PR は [#25](https://github.com/TappoyGK/tent/pull/25)（Draft）です。
 
-**次は [#40](https://github.com/TappoyGK/tent/issues/40)（GUI が読んだ設定をデーモンに渡し、`shell` と `scrollback_bytes` のずれをなくす）に着手します。**
+**次は [#39](https://github.com/TappoyGK/tent/issues/39)（`config.toml` の構文エラーと警告を GUI の起動時ダイアログで知らせる）に着手します。**
 
 設計と後続の作業は [マイルストーン別の実装順](#マイルストーン別の実装順) にまとめています。
 
@@ -33,7 +33,6 @@
 
 ```mermaid
 flowchart TD
-    I40["#40 GUI設定をデーモンへ連携"] --> I39["#39 設定エラー・警告のGUI通知"]
     I7["#7 ブラウザダウンロード対応"] --> I11["#11 マルチウィンドウ"]
     I8["#8 ブラウザズーム・URL履歴補完"] --> I11
 ```
@@ -49,8 +48,7 @@ flowchart TD
 
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
-| 1 | [#40](https://github.com/TappoyGK/tent/issues/40) | GUI が読んだ設定をデーモンに渡し、`shell` と `scrollback_bytes` のずれをなくす | `src/daemon/`, `src/config.rs`, `src/terminal_pane/`, `README.md` |
-| 2 | [#39](https://github.com/TappoyGK/tent/issues/39) | `config.toml` の構文エラーと警告を GUI で知らせる（通知方式は着手前に合意） | `src/config.rs`, `src/renderer/`, `src/main.rs` |
+| 1 | [#39](https://github.com/TappoyGK/tent/issues/39) | `config.toml` の構文エラーと警告を GUI で知らせる（起動時ダイアログ） | `src/config.rs`, `src/macos/`, `src/main.rs` |
 
 ### `v0.3.0` — 内蔵ブラウザ強化
 
