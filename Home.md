@@ -8,7 +8,7 @@
 
 現在のリリースブランチは `release/v0.2.0`、リリース PR は [#25](https://github.com/TappoyGK/tent/pull/25)（Draft）です。
 
-**次は [#39](https://github.com/TappoyGK/tent/issues/39)（`config.toml` の構文エラーと警告を GUI の起動時ダイアログで知らせる）に着手します。**
+**`v0.2.0` マイルストーンの計画イシューはすべて完了しました。**（新規イシュー [#42](https://github.com/TappoyGK/tent/issues/42) の扱い確認後、`v0.2.0` リリース確定または `v0.3.0` へ進みます。）
 
 設計と後続の作業は [マイルストーン別の実装順](#マイルストーン別の実装順) にまとめています。
 
@@ -44,11 +44,7 @@ flowchart TD
 ### `v0.2.0` — ターミナル日常操作の完成
 
 現在のリリースブランチ: `release/v0.2.0`  
-毎日使うターミナル操作と AI CLI 連携の使い勝手を一気に引き上げます。
-
-| 順 | イシュー | 内容 | 主な対象領域 |
-| --- | --- | --- | --- |
-| 1 | [#39](https://github.com/TappoyGK/tent/issues/39) | `config.toml` の構文エラーと警告を GUI で知らせる（起動時ダイアログ） | `src/config.rs`, `src/macos/`, `src/main.rs` |
+計画イシューはすべて完了しました（リリース確定待ち）。
 
 ### `v0.3.0` — 内蔵ブラウザ強化
 
