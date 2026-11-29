@@ -6,9 +6,9 @@
 
 ## 現在の状況と次の作業
 
-`v0.2.0` をリリースしました（タグ `v0.2.0`）。
+現在のリリースブランチは `release/v0.3.0` です。
 
-**次は `v0.3.0`（内蔵ブラウザ強化）の [#7](https://github.com/TappoyGK/tent/issues/7)（内蔵ブラウザ `WKWebView` のファイルダウンロード対応）に着手します。**
+**次は [#8](https://github.com/TappoyGK/tent/issues/8)（内蔵ブラウザのページズームと URL 履歴補完）に着手します。**
 
 設計と後続の作業は [マイルストーン別の実装順](#マイルストーン別の実装順) にまとめています。
 
@@ -33,8 +33,7 @@
 
 ```mermaid
 flowchart TD
-    I7["#7 ブラウザダウンロード対応"] --> I11["#11 マルチウィンドウ"]
-    I8["#8 ブラウザズーム・URL履歴補完"] --> I11
+    I8["#8 ブラウザズーム・URL履歴補完"] --> I11["#11 マルチウィンドウ"]
 ```
 
 ---
@@ -43,12 +42,12 @@ flowchart TD
 
 ### `v0.3.0` — 内蔵ブラウザ強化
 
+現在のリリースブランチ: `release/v0.3.0`  
 `WKWebView` 周りの使い勝手をまとめて底上げします。
 
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
-| 1 | [#7](https://github.com/TappoyGK/tent/issues/7) | 内蔵ブラウザ（`WKWebView`）のファイルダウンロード対応 | `src/browser/` |
-| 2 | [#8](https://github.com/TappoyGK/tent/issues/8) | 内蔵ブラウザのページズームと URL 履歴補完 | `src/browser/`, `src/platform/`, `src/state.rs` |
+| 1 | [#8](https://github.com/TappoyGK/tent/issues/8) | 内蔵ブラウザのページズームと URL 履歴補完 | `src/browser/`, `src/platform/`, `src/state.rs` |
 
 ### `v0.4.0` — アーキテクチャ拡張
 
