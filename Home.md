@@ -8,7 +8,7 @@
 
 現在のリリースブランチは `release/v0.3.1` です。
 
-**次は [#50](https://github.com/TappoyGK/tent/issues/50)（分割ペインの最小化（オートハイド折りたたみ）対応）に着手します。**
+**次は [#52](https://github.com/TappoyGK/tent/issues/52)（黄色・オレンジ通知の正誤フィードバック収集）に着手します。**
 
 設計と後続の作業は [マイルストーン別の実装順](#マイルストーン別の実装順) にまとめています。
 
@@ -33,7 +33,7 @@
 
 ```mermaid
 flowchart TD
-    I50["#50 ペイン最小化（オートハイド）"] --> I11["#11 マルチウィンドウ"]
+    I52["#52 状態通知フィードバック収集"] --> I11["#11 マルチウィンドウ"]
 ```
 
 ---
@@ -46,7 +46,7 @@ flowchart TD
 
 | 順 | イシュー | 内容 | 主な対象領域 |
 | --- | --- | --- | --- |
-| 1 | [#50](https://github.com/TappoyGK/tent/issues/50) | 分割ペインの最小化（オートハイド折りたたみ）対応 | `src/slot/`, `src/renderer/`, `src/app_events.rs`, `src/app_shortcuts.rs`, `src/state.rs` |
+| 1 | [#52](https://github.com/TappoyGK/tent/issues/52) | 黄色・オレンジ通知の正誤フィードバック収集（ヘッダー○×ボタン＋Cmd+Y/N） | `src/status_feedback.rs`, `src/terminal_pane/`, `src/renderer/status_bar.rs`, `src/app_shortcuts.rs` |
 
 ### `v0.4.0` — アーキテクチャ拡張
 
